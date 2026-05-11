@@ -10,11 +10,19 @@ use Psr\Http\Message\ServerRequestInterface;
 
 final class ServerRequestFactory implements ServerRequestFactoryInterface
 {
+    private const EMPTY_HEADERS = [];
+
+    private const PROTOCOL_VERSION = '1.1';
+
     /**
      * @param array<string, mixed> $serverParams
      */
     public function createServerRequest(string $method, $uri, array $serverParams = []): ServerRequestInterface
     {
-        return new ServerRequest($method, $uri, [], null, '1.1', $serverParams);
+        if ($serverParams === []) {
+            return new ServerRequest($method, $uri);
+        }
+
+        return new ServerRequest($method, $uri, self::EMPTY_HEADERS, null, self::PROTOCOL_VERSION, $serverParams);
     }
 }

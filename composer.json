@@ -1,6 +1,6 @@
 {
     "name": "thingston/psr17",
-    "description": "Implementation of PSR-17 for factories that create PSR-7 compliant HTTP objects.",
+    "description": "Implementation of PSR-17 standard for factories that create PSR-7 compliant HTTP objects.",
     "type": "library",
     "require": {
         "php": ">=8.5",
@@ -8,6 +8,7 @@
         "nyholm/psr7": "^1.8"
     },
     "require-dev": {
+        "ext-xdebug": "*",
         "friendsofphp/php-cs-fixer": "^3.89",
         "phpunit/phpunit": "^13.1",
         "phpstan/phpstan": "^2.1"
@@ -24,7 +25,7 @@
     },
     "scripts": {
         "test": "@php vendor/bin/phpunit --configuration phpunit.xml.dist",
-        "test:coverage": "@php vendor/bin/phpunit --configuration phpunit.xml.dist --coverage-text",
+        "test:coverage": "@php -d xdebug.mode=coverage vendor/bin/phpunit --configuration phpunit.xml.dist --coverage-text",
         "phpstan": "@php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist",
         "cs:check": "@php vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php --dry-run --diff --verbose",
         "cs:fix": "@php vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php --verbose"

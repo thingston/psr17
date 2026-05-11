@@ -10,12 +10,16 @@ use Psr\Http\Message\ResponseInterface;
 
 final class ResponseFactory implements ResponseFactoryInterface
 {
+    private const EMPTY_HEADERS = [];
+
+    private const PROTOCOL_VERSION = '1.1';
+
     public function createResponse(int $code = 200, string $reasonPhrase = ''): ResponseInterface
     {
         if (\func_num_args() < 2) {
-            $reasonPhrase = null;
+            return new Response($code);
         }
 
-        return new Response($code, [], null, '1.1', $reasonPhrase);
+        return new Response($code, self::EMPTY_HEADERS, null, self::PROTOCOL_VERSION, $reasonPhrase);
     }
 }

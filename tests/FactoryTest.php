@@ -58,6 +58,16 @@ final class FactoryTest extends TestCase
         self::assertSame(['foo' => 'bar'], $request->getQueryParams());
     }
 
+    public function testServerRequestFactoryDefaultsToEmptyServerParams(): void
+    {
+        $factory = new ServerRequestFactory();
+
+        $request = $factory->createServerRequest('GET', 'https://example.com/path?foo=bar');
+
+        self::assertSame([], $request->getServerParams());
+        self::assertSame(['foo' => 'bar'], $request->getQueryParams());
+    }
+
     public function testStreamFactoryCreatesStreamFromStringContent(): void
     {
         $factory = new StreamFactory();

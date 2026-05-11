@@ -21,17 +21,18 @@ final class StreamFactory implements StreamFactoryInterface
             throw new \RuntimeException('Path cannot be empty');
         }
 
-        $resource = @\fopen($filename, $mode);
-        if ($resource !== false) {
-            return Stream::create($resource);
-        }
-
         if ($mode === '') {
             throw new \InvalidArgumentException(\sprintf('The mode "%s" is invalid.', $mode));
         }
 
-        if (false === \in_array($mode[0], ['r', 'w', 'a', 'x', 'c'], true)) {
-            throw new \InvalidArgumentException(\sprintf('The mode "%s" is invalid.', $mode));
+        match ($mode[0]) {
+            'r', 'w', 'a', 'x', 'c' => null,
+            default => throw new \InvalidArgumentException(\sprintf('The mode "%s" is invalid.', $mode)),
+        };
+
+        $resource = @\fopen($filename, $mode);
+        if ($resource !== false) {
+            return Stream::create($resource);
         }
 
         throw new \RuntimeException(\sprintf('The file "%s" cannot be opened.', $filename));
