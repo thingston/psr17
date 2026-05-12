@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Thingston\Psr17;
 
-use Nyholm\Psr7\Request;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\RequestInterface;
+use Thingston\Psr7\Request;
 
 final class RequestFactory implements RequestFactoryInterface
 {

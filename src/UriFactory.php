@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Thingston\Psr17;
 
-use Nyholm\Psr7\Uri;
 use Psr\Http\Message\UriFactoryInterface;
 use Psr\Http\Message\UriInterface;
+use Thingston\Psr7\Uri;
 
 final class UriFactory implements UriFactoryInterface
 {

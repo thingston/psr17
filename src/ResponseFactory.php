@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Thingston\Psr17;
 
-use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
+use Thingston\Psr7\Response;
 
 final class ResponseFactory implements ResponseFactoryInterface
 {

@@ -12,6 +12,7 @@ use Thingston\Psr17\ServerRequestFactory;
 use Thingston\Psr17\StreamFactory;
 use Thingston\Psr17\UploadedFileFactory;
 use Thingston\Psr17\UriFactory;
+use Thingston\Psr7\Uri;
 
 final class FactoryTest extends TestCase
 {
@@ -36,14 +37,14 @@ final class FactoryTest extends TestCase
         self::assertSame('Created', $response->getReasonPhrase());
     }
 
-    public function testResponseFactoryHonorsExplicitReasonPhrase(): void
+    public function testResponseFactoryUsesThingstonResponseReasonPhraseRules(): void
     {
         $factory = new ResponseFactory();
 
         $emptyReasonResponse = $factory->createResponse(201, '');
         $customReasonResponse = $factory->createResponse(418, 'Custom');
 
-        self::assertSame('', $emptyReasonResponse->getReasonPhrase());
+        self::assertSame('Created', $emptyReasonResponse->getReasonPhrase());
         self::assertSame('Custom', $customReasonResponse->getReasonPhrase());
     }
 
@@ -66,6 +67,36 @@ final class FactoryTest extends TestCase
 
         self::assertSame([], $request->getServerParams());
         self::assertSame(['foo' => 'bar'], $request->getQueryParams());
+    }
+
+    public function testServerRequestFactoryKeepsEmptyQueryParamsForStringUriWithoutServerParams(): void
+    {
+        $factory = new ServerRequestFactory();
+
+        $request = $factory->createServerRequest('GET', 'https://example.com/path');
+
+        self::assertSame([], $request->getServerParams());
+        self::assertSame([], $request->getQueryParams());
+    }
+
+    public function testServerRequestFactoryKeepsEmptyQueryParamsForUriInstanceWithoutServerParams(): void
+    {
+        $factory = new ServerRequestFactory();
+
+        $request = $factory->createServerRequest('GET', new Uri('https://example.com/path'));
+
+        self::assertSame([], $request->getServerParams());
+        self::assertSame([], $request->getQueryParams());
+    }
+
+    public function testServerRequestFactoryCreatesEmptyQueryParamsWhenServerParamsForceFullConstruction(): void
+    {
+        $factory = new ServerRequestFactory();
+
+        $request = $factory->createServerRequest('GET', 'https://example.com/path', ['HTTPS' => 'on']);
+
+        self::assertSame(['HTTPS' => 'on'], $request->getServerParams());
+        self::assertSame([], $request->getQueryParams());
     }
 
     public function testStreamFactoryCreatesStreamFromStringContent(): void

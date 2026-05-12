@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Thingston\Psr17;
 
-use Nyholm\Psr7\Stream;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\StreamInterface;
+use Thingston\Psr7\Stream;
 
 final class StreamFactory implements StreamFactoryInterface
 {
     public function createStream(string $content = ''): StreamInterface
     {
-        return Stream::create($content);
+        return new Stream($content);
     }
 
     public function createStreamFromFile(string $filename, string $mode = 'r'): StreamInterface
@@ -32,7 +32,7 @@ final class StreamFactory implements StreamFactoryInterface
 
         $resource = @\fopen($filename, $mode);
         if ($resource !== false) {
-            return Stream::create($resource);
+            return new Stream($resource);
         }
 
         throw new \RuntimeException(\sprintf('The file "%s" cannot be opened.', $filename));
@@ -40,6 +40,6 @@ final class StreamFactory implements StreamFactoryInterface
 
     public function createStreamFromResource($resource): StreamInterface
     {
-        return Stream::create($resource);
+        return new Stream($resource);
     }
 }
